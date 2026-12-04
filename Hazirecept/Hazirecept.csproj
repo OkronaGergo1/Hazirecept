@@ -43,6 +43,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Etel.cs" />
+    <Compile Include="Model\FeherHus.cs" />
+    <Compile Include="Model\Hus.cs" />
+    <Compile Include="Model\Husmentes.cs" />
+    <Compile Include="Model\Vegan.cs" />
+    <Compile Include="Model\Vegetarianus.cs" />
+    <Compile Include="Model\VorosHus.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
