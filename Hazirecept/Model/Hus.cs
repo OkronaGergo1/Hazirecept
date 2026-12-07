@@ -26,10 +26,5 @@ namespace Hazirecept.Model
             FeherjeTartalom = feherjeTartalom;
             Koret = koret;
         }
-
-        //public override void EtelInfo()
-        //{
-            
-        //}
     }
 }

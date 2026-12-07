@@ -9,7 +9,7 @@ namespace Hazirecept.Model
     public abstract class Etel
     {
 
-        public string Nev { get; set; }
+        public string ReceptNev { get; set; }
         public DateTime ElkeszitesiIdo { get; set; }
         public double Suly { get; set; }
         public double KaloriaTartalom { get; set; }
@@ -19,14 +19,12 @@ namespace Hazirecept.Model
             
         }
 
-        protected Etel(string nev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom)
+        protected Etel(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom)
         {
-            Nev = nev;
+            ReceptNev = receptNev;
             ElkeszitesiIdo = elkeszitesiIdo;
             Suly = suly;
             KaloriaTartalom = kaloriaTartalom;
         }
-
-        //public abstract void EtelInfo();
     }
 }
