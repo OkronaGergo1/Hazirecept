@@ -45,6 +45,7 @@
   <ItemGroup>
     <Compile Include="Model\Etel.cs" />
     <Compile Include="Model\FeherHus.cs" />
+    <Compile Include="Model\FileIO.cs" />
     <Compile Include="Model\Hus.cs" />
     <Compile Include="Model\Husmentes.cs" />
     <Compile Include="Model\Vegan.cs" />
