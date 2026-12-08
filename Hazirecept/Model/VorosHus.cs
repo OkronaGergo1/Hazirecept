@@ -18,5 +18,10 @@ namespace Hazirecept.Model
         {
             Tipus = tipus;
         }
+
+        public override string ToString()
+        {
+            return $"{base.ToString()}, Hústípus: {Tipus}";
+        }
     }
 }

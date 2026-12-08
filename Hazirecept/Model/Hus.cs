@@ -27,9 +27,33 @@ namespace Hazirecept.Model
             Koret = koret;
         }
 
-        //public override void EtelInfo()
-        //{
-            
-        //}
+        public override string ToString()
+        {
+            return $"{base.ToString()}, Hústípus: {Hustipus}, Csontos: {Csontos}, Fehérje tartalom: {FeherjeTartalom} g, Köret: {Koret}";
+        }
+
+        public virtual string csontosInfo()
+        {
+            if (Csontos)
+            {
+                return "Ez a hús csontos.";
+            }
+            else
+            {
+                return "Ez a hús nem csontos.";
+            }
+        }
+
+        protected string FeherjeInfo()
+        {
+            if (FeherjeTartalom > 20)
+            {
+                return "Ez a hús magas fehérjetartalmú.";
+            }
+            else
+            {
+                return "Ez a hús alacsony fehérjetartalmú.";
+            }
+        }
     }
 }

@@ -19,5 +19,17 @@ namespace Hazirecept.Model
         {
             Szarnyas = szarnyas;
         }
+
+        public override string ToString()
+        {
+            if (Szarnyas)
+            {
+                return $"{base.ToString()} - Ez egy szárnyas fehér hús";
+            }
+            else
+            {
+                return $"{base.ToString()} - Ez egy nem szárnyas fehér hús";
+            }
+        }
     }
 }

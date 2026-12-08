@@ -27,6 +27,21 @@ namespace Hazirecept.Model
             KaloriaTartalom = kaloriaTartalom;
         }
 
-        //public abstract void EtelInfo();
+        public override string ToString()
+        {
+            return $"Név: {Nev}, Elkészítési idő: {ElkeszitesiIdo}, Súly: {Suly} g, Kalória tartalom: {KaloriaTartalom} kcal";
+        }
+
+        public virtual string KaloriaInfo()
+        {
+            if (KaloriaTartalom > 500)
+            {
+                return "Ez az étel magas kalóriatartalmú.";
+            }
+            else
+            {
+                return "Ez az étel alacsony kalóriatartalmú.";
+            }
+        }
     }
 }
