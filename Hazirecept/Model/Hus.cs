@@ -27,32 +27,51 @@ namespace Hazirecept.Model
             Koret = koret;
         }
 
-        public override string ToString()
+        //public override string ToString()
+        //{
+        //    return $"{base.ToString()}, Hústípus: {Hustipus}, Csontos: {Csontos}, Fehérje tartalom: {FeherjeTartalom} g, Köret: {Koret}";
+        //}
+
+        //public virtual string csontosInfo()
+        //{
+        //    if (Csontos)
+        //    {
+        //        return "Ez a hús csontos.";
+        //    }
+        //    else
+        //    {
+        //        return "Ez a hús nem csontos.";
+        //    }
+        //}
+
+        //protected string FeherjeInfo()
+        //{
+        //    if (FeherjeTartalom > 20)
+        //    {
+        //        return "Ez a hús magas fehérjetartalmú.";
+        //    }
+        //    else
+        //    {
+        //        return "Ez a hús alacsony fehérjetartalmú.";
+        //    }
+        //}
+        public double FeherjeAdagban(double adagSulyGrammban)
         {
-            return $"{base.ToString()}, Hústípus: {Hustipus}, Csontos: {Csontos}, Fehérje tartalom: {FeherjeTartalom} g, Köret: {Koret}";
+            if (Suly <= 0)
+                return 0;
+
+            return FeherjeTartalom * adagSulyGrammban / Suly;
         }
 
-        public virtual string csontosInfo()
+        public override string Adatok()
         {
             if (Csontos)
             {
-                return "Ez a hús csontos.";
+                return string.Format("Hús típusa: " + Hustipus + ", csontos" + ", Fehérje tartalma: " + FeherjeTartalom + " g, köret: " + Koret);
             }
             else
             {
-                return "Ez a hús nem csontos.";
-            }
-        }
-
-        protected string FeherjeInfo()
-        {
-            if (FeherjeTartalom > 20)
-            {
-                return "Ez a hús magas fehérjetartalmú.";
-            }
-            else
-            {
-                return "Ez a hús alacsony fehérjetartalmú.";
+                return string.Format("Hús típusa: " + Hustipus + ", nem csontos" + ", Fehérje tartalma: " + FeherjeTartalom + " g, köret: " + Koret);
             }
         }
     }
