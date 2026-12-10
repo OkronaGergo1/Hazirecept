@@ -15,22 +15,20 @@ namespace Hazirecept.Model
 
         }
 
-        public Vegan(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, string osszetevok, bool NyersVegan)
-            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat, osszetevok)
+        public Vegan(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, bool NyersVegan)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat)
         {
             nyersVegan = NyersVegan;
         }
 
-        public override string ToString()
+        public string Kategoria()
         {
-            if (nyersVegan)
-            {
-                return $"{base.ToString()} - Ez egy nyers vegán étel";
-            }
-            else
-            {
-                return $"{base.ToString()} - Ez nem egy nyers vegán étel";
-            }
+            return nyersVegan ? "Nyers vegán" : "Vegán";
+        }
+
+        public override string Adatok()
+        {
+            return base.Adatok() + ", kategória: " + Kategoria();
         }
     }
 }

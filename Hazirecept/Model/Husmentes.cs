@@ -9,18 +9,16 @@ namespace Hazirecept.Model
     public abstract class Husmentes : Etel
     {
         public bool tartalmazMagokat { get; set; }
-        public string osszetevok { get; set; }
 
         protected Husmentes()
         {
 
         }
 
-        protected Husmentes(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool TartalmazMagokat, string Osszetevok)
+        protected Husmentes(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool TartalmazMagokat)
             : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom)
         {
             tartalmazMagokat = TartalmazMagokat;
-            osszetevok = Osszetevok;
         }
 
         public override string ToString()

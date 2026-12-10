@@ -16,14 +16,14 @@ namespace Hazirecept.Model
 
         }
 
-        public Vegetarianus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, string osszetevok, bool tartalmazTojast, bool tartalmazTejet)
-            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat, osszetevok)
+        public Vegetarianus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, bool tartalmazTojast, bool tartalmazTejet)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat)
         {
             TartalmazTojast = tartalmazTojast;
             TartalmazTejet = tartalmazTejet;
         }
 
-        public override string ToString()
+        public virtual string ToString()
         {
             if (TartalmazTojast && TartalmazTejet)
             {
