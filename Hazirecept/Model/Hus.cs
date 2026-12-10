@@ -19,7 +19,8 @@ namespace Hazirecept.Model
             
         }
 
-        protected Hus(string hustipus, bool csontos, double feherjeTartalom, string koret)
+        protected Hus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, string hustipus, bool csontos, double feherjeTartalom, string koret)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom)
         {
             Hustipus = hustipus;
             Csontos = csontos;

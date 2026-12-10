@@ -8,18 +8,19 @@ namespace Hazirecept.Model
 {
     internal class Vegetarianus : Husmentes
     {
-        public bool tartalazTojast { get; set; }
-        public bool tartalazTejet { get; set; }
+        public bool TartalmazTojast { get; set; }
+        public bool TartalmazTejet { get; set; }
 
-        protected Vegetarianus()
+        public Vegetarianus()
         {
 
         }
 
-        protected Vegetarianus(bool tartalazTojast, bool tartalazTejet)
+        public Vegetarianus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, string osszetevok, bool tartalmazTojast, bool tartalmazTejet)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat, osszetevok)
         {
-            TartalazTojast = tartalazTojast;
-            TartalazTejet = tartalazTejet;
+            TartalmazTojast = tartalmazTojast;
+            TartalmazTejet = tartalmazTejet;
         }
 
         public override string ToString()
@@ -30,7 +31,7 @@ namespace Hazirecept.Model
             }
             else if (TartalmazTojast)
             {
-                return $"{base.ToString()} - Ez egy tojás-tartalmazó vegetáriánus étel";
+                return $"{base.ToString()} - Ez egy tojást tartalmazó vegetáriánus étel";
             }
             else if (TartalmazTejet)
             {
@@ -38,7 +39,7 @@ namespace Hazirecept.Model
             }
             else
             {
-                return $"{base.ToString()} - Ez nem tartalmaz se tojást, se tejet";
+                return $"{base.ToString()} - Nem tartalmaz sem tojást, sem tejet";
             }
         }
     }

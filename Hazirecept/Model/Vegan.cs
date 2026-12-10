@@ -8,21 +8,22 @@ namespace Hazirecept.Model
 {
     internal class Vegan : Husmentes
     {
-        public bool nyersanyag { get; set; }
+        public bool nyersVegan { get; set; }
 
-        protected Vegan()
+        public Vegan()
         {
 
         }
 
-        protected Vegan(bool nyersanyag)
+        public Vegan(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, string osszetevok, bool NyersVegan)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat, osszetevok)
         {
-            Nyersanyag = nyersanyag;
+            nyersVegan = NyersVegan;
         }
 
         public override string ToString()
         {
-            if (Nyersvegan)
+            if (nyersVegan)
             {
                 return $"{base.ToString()} - Ez egy nyers vegán étel";
             }

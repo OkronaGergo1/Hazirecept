@@ -8,7 +8,7 @@ namespace Hazirecept.Model
 {
     public abstract class Husmentes : Etel
     {
-        public bool tartalmazaMagokat { get; set; }
+        public bool tartalmazMagokat { get; set; }
         public string osszetevok { get; set; }
 
         protected Husmentes()
@@ -16,15 +16,16 @@ namespace Hazirecept.Model
 
         }
 
-        protected Husmentes(bool tartalmazaMagokat, string osszetevok)
+        protected Husmentes(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool TartalmazMagokat, string Osszetevok)
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom)
         {
-            TartalmazaMagokat = tartalmazaMagokat;
-            Osszetevok = osszetevok;
+            tartalmazMagokat = TartalmazMagokat;
+            osszetevok = Osszetevok;
         }
 
         public override string ToString()
         {
-            if (TartalmazMagokat)
+            if (tartalmazMagokat)
             {
                 return $"{base.ToString()} - Magokat tartalmaz";
             }
