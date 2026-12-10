@@ -12,6 +12,7 @@ namespace Hazirecept
             List<Etel> etelek = new List<Etel>();
 
             etelek.AddRange(FileIO.HusosBeolvasas("husos.txt"));
+            etelek.AddRange(FileIO.HusmentesBeolvasas("husmentes.txt"));
 
             Console.Write("Hány új receptet szeretne felvenni? ");
             int darab = int.Parse(Console.ReadLine());
@@ -20,6 +21,8 @@ namespace Hazirecept
             {
                 Console.WriteLine("\n1 - Vegetáriánus");
                 Console.WriteLine("2 - Vegán");
+                Console.WriteLine("3 - Vörös hús");
+                Console.WriteLine("4 - Fehér hús");
                 Console.Write("Választás: ");
 
                 int tipus = int.Parse(Console.ReadLine());
@@ -65,6 +68,51 @@ namespace Hazirecept
                             etelek.Add(uj);
                             break;
                         }
+                    case 3:
+                        {
+                            VorosHus uj = new VorosHus();
+                            uj.ReceptNev = nev;
+                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.Suly = suly;
+                            uj.KaloriaTartalom = kaloria;
+
+                            Console.Write("Hústípus: ");
+                            uj.Hustipus = Console.ReadLine();
+                            Console.Write("Csontos? (true/false): ");
+                            uj.Csontos = bool.Parse(Console.ReadLine());
+                            Console.Write("Fehérjetartalom: ");
+                            uj.FeherjeTartalom = double.Parse(Console.ReadLine());
+                            Console.Write("Köret: ");
+                            uj.Koret = Console.ReadLine();
+                            Console.Write("Vörös hús típusa: ");
+                            uj.Tipus = Console.ReadLine();
+
+                            etelek.Add(uj);
+                            break;
+                        }
+
+                    case 4:
+                        {
+                            FeherHus uj = new FeherHus();
+                            uj.ReceptNev = nev;
+                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.Suly = suly;
+                            uj.KaloriaTartalom = kaloria;
+
+                            Console.Write("Hústípus: ");
+                            uj.Hustipus = Console.ReadLine();
+                            Console.Write("Csontos? (true/false): ");
+                            uj.Csontos = bool.Parse(Console.ReadLine());
+                            Console.Write("Fehérjetartalom: ");
+                            uj.FeherjeTartalom = double.Parse(Console.ReadLine());
+                            Console.Write("Köret: ");
+                            uj.Koret = Console.ReadLine();
+                            Console.Write("Szárnyas? (true/false): ");
+                            uj.Szarnyas = bool.Parse(Console.ReadLine());
+
+                            etelek.Add(uj);
+                            break;
+                        }
                 }
             }
 
@@ -84,6 +132,21 @@ namespace Hazirecept
                 {
                     Console.WriteLine("Vegán étel");
                     Console.WriteLine("Kategória: " + vegan.Kategoria());
+                }
+
+                if (etel is VorosHus)
+                {
+                    Console.WriteLine("Vörös húsos étel");
+                }
+
+                if (etel is FeherHus)
+                {
+                    Console.WriteLine("Fehér húsos étel");
+                }
+
+                if (etel is Hus hus)
+                {
+                    Console.WriteLine("Fehérje 100 g-os adagban: " + hus.FeherjeAdagban(100).ToString("F1") + " g");
                 }
 
                 Console.WriteLine();
