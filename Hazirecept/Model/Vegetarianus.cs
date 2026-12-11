@@ -16,7 +16,7 @@ namespace Hazirecept.Model
 
         }
 
-        public Vegetarianus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, bool tartalmazTojast, bool tartalmazTejet)
+        public Vegetarianus(string receptNev, int elkeszitesiIdo, double suly, double kaloriaTartalom, bool tartalmazMagokat, bool tartalmazTojast, bool tartalmazTejet)
             : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, tartalmazMagokat)
         {
             TartalmazTojast = tartalmazTojast;

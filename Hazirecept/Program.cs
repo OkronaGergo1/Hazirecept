@@ -35,6 +35,8 @@ namespace Hazirecept
                 double suly = double.Parse(Console.ReadLine());
                 Console.Write("Kalóriatartalom: ");
                 double kaloria = double.Parse(Console.ReadLine());
+                Console.Write("Elkészítési idő (perc): ");
+                int elkeszitesiIdo = int.Parse(Console.ReadLine());
 
                 switch (tipus)
                 {
@@ -42,7 +44,7 @@ namespace Hazirecept
                         {
                             Vegetarianus uj = new Vegetarianus();
                             uj.ReceptNev = nev;
-                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.ElkeszitesiIdo = elkeszitesiIdo;
                             uj.Suly = suly;
                             uj.KaloriaTartalom = kaloria;
 
@@ -60,7 +62,7 @@ namespace Hazirecept
                         {
                             Vegan uj = new Vegan();
                             uj.ReceptNev = nev;
-                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.ElkeszitesiIdo = elkeszitesiIdo;
                             uj.Suly = suly;
                             uj.KaloriaTartalom = kaloria;
 
@@ -75,7 +77,7 @@ namespace Hazirecept
                         {
                             VorosHus uj = new VorosHus();
                             uj.ReceptNev = nev;
-                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.ElkeszitesiIdo = elkeszitesiIdo;
                             uj.Suly = suly;
                             uj.KaloriaTartalom = kaloria;
 
@@ -96,7 +98,7 @@ namespace Hazirecept
                         {
                             FeherHus uj = new FeherHus();
                             uj.ReceptNev = nev;
-                            uj.ElkeszitesiIdo = DateTime.Now;
+                            uj.ElkeszitesiIdo = elkeszitesiIdo;
                             uj.Suly = suly;
                             uj.KaloriaTartalom = kaloria;
 

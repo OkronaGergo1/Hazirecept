@@ -29,7 +29,7 @@ namespace Hazirecept.Model
                         VorosHus beszed = new VorosHus();
 
                         beszed.ReceptNev = adat[1];
-                        beszed.ElkeszitesiIdo = DateTime.ParseExact(adat[2], "yy.MM.dd-HH:mm:ss", CultureInfo.InvariantCulture);
+                        beszed.ElkeszitesiIdo = int.Parse(adat[2], CultureInfo.InvariantCulture);
                         beszed.Suly = double.Parse(adat[3], CultureInfo.InvariantCulture);
                         beszed.KaloriaTartalom = double.Parse(adat[4], CultureInfo.InvariantCulture);
                         beszed.Hustipus = adat[5];
@@ -45,7 +45,7 @@ namespace Hazirecept.Model
                         FeherHus beszed = new FeherHus();
 
                         beszed.ReceptNev = adat[1];
-                        beszed.ElkeszitesiIdo = DateTime.ParseExact(adat[2], "yy.MM.dd-HH:mm:ss", CultureInfo.InvariantCulture);
+                        beszed.ElkeszitesiIdo = int.Parse(adat[2], CultureInfo.InvariantCulture);
                         beszed.Suly = double.Parse(adat[3], CultureInfo.InvariantCulture);
                         beszed.KaloriaTartalom = double.Parse(adat[4], CultureInfo.InvariantCulture);
                         beszed.Hustipus = adat[5];
@@ -87,7 +87,7 @@ namespace Hazirecept.Model
                         Vegetarianus beszed = new Vegetarianus();
 
                         beszed.ReceptNev = adat[1];
-                        beszed.ElkeszitesiIdo = DateTime.ParseExact(adat[2], "yy.MM.dd-HH:mm:ss", CultureInfo.InvariantCulture);
+                        beszed.ElkeszitesiIdo = int.Parse(adat[2], CultureInfo.InvariantCulture);
                         beszed.Suly = double.Parse(adat[3], CultureInfo.InvariantCulture);
                         beszed.KaloriaTartalom = double.Parse(adat[4], CultureInfo.InvariantCulture);
 
@@ -98,7 +98,7 @@ namespace Hazirecept.Model
                         Vegan beszed = new Vegan();
 
                         beszed.ReceptNev = adat[1];
-                        beszed.ElkeszitesiIdo = DateTime.ParseExact(adat[2], "yy.MM.dd-HH:mm:ss", CultureInfo.InvariantCulture);
+                        beszed.ElkeszitesiIdo = int.Parse(adat[2], CultureInfo.InvariantCulture);
                         beszed.Suly = double.Parse(adat[3], CultureInfo.InvariantCulture);
                         beszed.KaloriaTartalom = double.Parse(adat[4], CultureInfo.InvariantCulture);
 

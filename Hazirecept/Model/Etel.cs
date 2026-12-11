@@ -10,7 +10,7 @@ namespace Hazirecept.Model
     {
 
         public string ReceptNev { get; set; }
-        public DateTime ElkeszitesiIdo { get; set; }
+        public int ElkeszitesiIdo { get; set; }
         public double Suly { get; set; }
         public double KaloriaTartalom { get; set; }
 
@@ -19,7 +19,7 @@ namespace Hazirecept.Model
             
         }
 
-        protected Etel(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom)
+        protected Etel(string receptNev, int elkeszitesiIdo, double suly, double kaloriaTartalom)
         {
             ReceptNev = receptNev;
             ElkeszitesiIdo = elkeszitesiIdo;

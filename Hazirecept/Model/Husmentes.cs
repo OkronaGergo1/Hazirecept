@@ -15,7 +15,7 @@ namespace Hazirecept.Model
 
         }
 
-        protected Husmentes(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, bool TartalmazMagokat)
+        protected Husmentes(string receptNev, int elkeszitesiIdo, double suly, double kaloriaTartalom, bool TartalmazMagokat)
             : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom)
         {
             tartalmazMagokat = TartalmazMagokat;
