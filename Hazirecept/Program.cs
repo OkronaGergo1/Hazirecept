@@ -7,6 +7,8 @@ namespace Hazirecept
 {
     internal class Program
     {
+        static List<Etel> husos = FileIO.HusosBeolvasas("husos.txt");
+        static List<Etel> husmentes = FileIO.HusmentesBeolvasas("husmentes.txt");
         static void Main(string[] args)
         {
             List<Etel> etelek = new List<Etel>();
@@ -85,8 +87,6 @@ namespace Hazirecept
                             uj.FeherjeTartalom = double.Parse(Console.ReadLine());
                             Console.Write("Köret: ");
                             uj.Koret = Console.ReadLine();
-                            Console.Write("Vörös hús típusa: ");
-                            uj.Tipus = Console.ReadLine();
 
                             etelek.Add(uj);
                             break;
@@ -159,7 +159,31 @@ namespace Hazirecept
             FileKiiras(etelek, tipus);
 
             Console.WriteLine("\nAz adatok kiírva a kiiras.txt fájlba.");
+
+
+            Console.Write("\nKiakarod írni a recepteket? (igen/nem): ");
+            if (Console.ReadLine().ToLower() == "igen")
+            {
+                Console.Write("Húsos vagy húsmentes recepteket szeretnél? (húsos/húsmentes): ");
+                string melyik = Console.ReadLine().ToLower();
+                if (melyik == "húsos")
+                {
+                    for (int j = 0; j < husos.Count; j++)
+                    {
+                        Console.WriteLine(husos[j]);
+                    }
+                }
+                else if (melyik == "húsmentes")
+                {
+                    for (int k = 0; k < husmentes.Count; k++)
+                    {
+                        Console.WriteLine(husmentes[k]);
+                    }
+                }
+            }
         }
+
+
 
         static double AtlagKaloria(List<Etel> etelek)
         {
