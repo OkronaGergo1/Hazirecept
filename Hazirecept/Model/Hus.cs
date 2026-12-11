@@ -51,12 +51,11 @@ namespace Hazirecept.Model
         {
             if (Csontos)
             {
-                return string.Format(Hustipus + ";csontos;" + FeherjeTartalom + ";" + Koret);
+                return string.Format($"{base.FileAlapAdatok()} {Hustipus + ";csontos;" + FeherjeTartalom + ";" + Koret}");
             }
             else
             {
-                return string.Format(Hustipus + ";nem csontos;" + FeherjeTartalom + ";" + Koret);
+                return string.Format($"{base.FileAlapAdatok()} {Hustipus + ";nem csontos;" + FeherjeTartalom + ";" + Koret}");
             }
-        }
-    }
+        }}
 }
