@@ -32,10 +32,20 @@ namespace Hazirecept.Model
             return AlapAdatok();
         }
 
+        public virtual string FileAdatok()
+        {
+            return FileAlapAdatok();
+        }
+
         // Védett segédmetódus: csak az Etel és a leszármazottai használhatják.
         protected string AlapAdatok()
         {
             return string.Format(ReceptNev + " Elkészítési ideje: " + ElkeszitesiIdo + ", súlya: " + Suly + ", kalóriatartalma: " + KaloriaTartalom);
+        }
+
+        protected string FileAlapAdatok()
+        {
+            return string.Format(ReceptNev + ";" + ElkeszitesiIdo + ";" + Suly + ";" + KaloriaTartalom);
         }
     }
 }

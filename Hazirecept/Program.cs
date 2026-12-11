@@ -16,6 +16,7 @@ namespace Hazirecept
 
             Console.Write("Hány új receptet szeretne felvenni? ");
             int darab = int.Parse(Console.ReadLine());
+            int tipus = 0;
 
             for (int i = 0; i < darab; i++)
             {
@@ -25,7 +26,7 @@ namespace Hazirecept
                 Console.WriteLine("4 - Fehér hús");
                 Console.Write("Választás: ");
 
-                int tipus = int.Parse(Console.ReadLine());
+                tipus = int.Parse(Console.ReadLine());
                 Console.Write("Recept neve: ");
                 string nev = Console.ReadLine();
                 Console.Write("Súly (g): ");
@@ -155,7 +156,7 @@ namespace Hazirecept
             Console.WriteLine($"Receptek száma: {etelek.Count}");
             Console.WriteLine($"Átlag kalóriatartalom: {AtlagKaloria(etelek):F2}");
 
-            FileKiiras(etelek);
+            FileKiiras(etelek, tipus);
 
             Console.WriteLine("\nAz adatok kiírva a kiiras.txt fájlba.");
         }
@@ -177,17 +178,31 @@ namespace Hazirecept
             return osszeg / etelek.Count;
         }
 
-        static void FileKiiras(List<Etel> etelek)
+        static void FileKiiras(List<Etel> etelek, int tipus)
         {
-            using (StreamWriter iro = new StreamWriter("kiiras.txt"))
+            if (tipus == 3 || tipus == 4)
             {
-                foreach (Etel etel in etelek)
+                using (StreamWriter iro = new StreamWriter("husos.txt", true))
                 {
-                    iro.WriteLine(etel.Adatok());
-                    iro.WriteLine(etel.ToString());
-                    iro.WriteLine();
+                    foreach (Etel etel in etelek)
+                    {
+                        iro.WriteLine(etel.FileAdatok());
+                        //iro.WriteLine(etel.FileAdatok());
+                    }
                 }
             }
+            else
+            {
+                using (StreamWriter iro = new StreamWriter("husmentes.txt", true))
+                {
+                    foreach (Etel etel in etelek)
+                    {
+                        iro.WriteLine(etel.FileAdatok());
+                        //iro.WriteLine(etel.ToString());
+                    }
+                }
+            }
+
         }
     }
 }

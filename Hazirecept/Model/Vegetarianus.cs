@@ -23,7 +23,7 @@ namespace Hazirecept.Model
             TartalmazTejet = tartalmazTejet;
         }
 
-        public virtual string ToString()
+        public override string ToString()
         {
             if (TartalmazTojast && TartalmazTejet)
             {

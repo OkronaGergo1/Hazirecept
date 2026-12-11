@@ -75,5 +75,16 @@ namespace Hazirecept.Model
                 return string.Format("Hús típusa: " + Hustipus + ", nem csontos" + ", Fehérje tartalma: " + FeherjeTartalom + " g, köret: " + Koret);
             }
         }
+        public override string FileAdatok()
+        {
+            if (Csontos)
+            {
+                return string.Format(Hustipus + ";csontos;" + FeherjeTartalom + ";" + Koret);
+            }
+            else
+            {
+                return string.Format(Hustipus + ";nem csontos;" + FeherjeTartalom + ";" + Koret);
+            }
+        }
     }
 }
