@@ -20,7 +20,8 @@ namespace Hazirecept.Model
             Hustipus = "Vörös hús";
         }
 
-        public VorosHus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, string hustipus, bool csontos, double feherjeTartalom, string koret, string tipus) : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, hustipus, csontos, feherjeTartalom, koret)
+        public VorosHus(string receptNev, DateTime elkeszitesiIdo, double suly, double kaloriaTartalom, string hustipus, bool csontos, double feherjeTartalom, string koret, string tipus) 
+            : base(receptNev, elkeszitesiIdo, suly, kaloriaTartalom, hustipus, csontos, feherjeTartalom, koret)
         {
             Tipus = tipus;
         }
